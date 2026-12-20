@@ -6,21 +6,20 @@ import { sitePath } from "../lib/urls";
 
 interface Props {
   lang: "nl" | "en";
+  alternatePath?: string;
   page?: "home" | "map" | "health" | "walk";
 }
 
-const { lang, page = "home" } = Astro.props;
+const { lang, page = "home", alternatePath } = Astro.props;
 const ui = lang === "nl" ? uiNl : uiEn;
 const homePath = sitePath(lang === "nl" ? "" : "en/");
 const mapPath = sitePath(lang === "nl" ? "map/" : "en/map/");
 const healthPath = sitePath(lang === "nl" ? "health/" : "en/health/");
-const otherLanguagePath = sitePath(
+const otherLanguagePath = alternatePath ?? sitePath(
   page === "map"
     ? lang === "nl" ? "en/map/" : "map/"
     : page === "health"
       ? lang === "nl" ? "en/health/" : "health/"
-      : page === "walk"
-        ? lang === "nl" ? "en/wijgmaalbroek/" : "wijgmaalbroek/"
       : lang === "nl" ? "en/" : ""
 );
 ---

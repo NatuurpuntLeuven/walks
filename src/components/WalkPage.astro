@@ -5,31 +5,50 @@ import butterflyImage from "../../data/wijgmaalbroek/images/poi/icarusblauwtje.w
 import cuckooImage from "../../data/wijgmaalbroek/images/poi/koekoek.webp";
 import uiNl from "../i18n/ui.nl.json";
 import uiEn from "../i18n/ui.en.json";
-import { loadWijgmaalbroekPois, loadWijgmaalbroekRoute, wijgmaalbroekStories } from "../data/wijgmaalbroek";
-import { sitePath } from "../lib/urls";
+import { sitePath, walkPath } from "../lib/urls";
+import { getWalkDetails, lineDistanceKm, loadWalkPois, loadWalkRoute, walkAudio, type PoiStory } from "../data/walk-details";
+import type { Walk } from "../data/walks";
+import PracticalInfo from "./PracticalInfo.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 
 interface Props {
   lang: "nl" | "en";
+  walk: Walk;
 }
 
-const { lang } = Astro.props;
-const ui = lang === "nl" ? uiNl : uiEn;
-const stories = wijgmaalbroekStories[lang];
-const routeGeoJson = await loadWijgmaalbroekRoute();
-const poiGeoJson = await loadWijgmaalbroekPois();
-const pagePath = sitePath(lang === "nl" ? "wijgmaalbroek/" : "en/wijgmaalbroek/");
-const alternatePath = sitePath(lang === "nl" ? "en/wijgmaalbroek/" : "wijgmaalbroek/");
+const { lang, walk } = Astro.props;
+const nl = lang === "nl";
+const ui = nl ? uiNl : uiEn;
+const details = getWalkDetails(walk);
+const copy = details.content[lang];
+const storyFiles = import.meta.glob<PoiStory[]>("../../data/*/pois/*.json", { eager: true, import: "default" });
+const stories = storyFiles[`../../data/${walk.id}/pois/${lang}.json`] ?? [];
+const hasProfiles = stories.some((story) => story.childrenTitle);
+const storyNumber = (story: PoiStory, index: number) => story.number ?? index + 1;
+const routeGeoJson = await loadWalkRoute(walk);
+const mainLine = routeGeoJson.features.find((feature) => feature.properties.type !== "Variant" && feature.geometry.type === "LineString")?.geometry.coordinates;
+const distance = details.distanceKm ?? (mainLine?.length > 1 ? lineDistanceKm(mainLine) : undefined);
+const start = details.start ?? mainLine?.[0];
+const pois = loadWalkPois(walk);
+const poiGeoJson = {
+  ...pois,
+  features: pois.features.filter((feature) =>
+    stories.some((story) => story.id === feature.properties?.poi_id || (story.sourceName && story.sourceName === feature.properties?.Name)))
+};
+const pagePath = walkPath(lang, walk.id);
+const alternatePath = walkPath(nl ? "en" : "nl", walk.id);
+const audioRoot = `../../data/${walk.id}/audio`;
 const homePath = sitePath(lang === "nl" ? "" : "en/");
 const mapStrings = lang === "nl"
-  ? { mapTitle: "Kaart van Wijgmaalbroek", showLocation: "Toon mijn locatie", loading: "Kaart wordt geladen…", locationLoading: "Je locatie wordt bepaald…", locationFound: "Je locatie staat op de kaart.", locationUnavailable: "Je locatie kon niet worden bepaald.", route: "Wandelroute" }
-  : { mapTitle: "Map of Wijgmaalbroek", showLocation: "Show my location", loading: "Loading map…", locationLoading: "Determining your location…", locationFound: "Your location is shown on the map.", locationUnavailable: "Your location could not be determined.", route: "Walking route" };
+  ? { mapTitle: `Kaart van ${walk.name}`, showLocation: "Toon mijn locatie", loading: "Kaart wordt geladen…", locationLoading: "Je locatie wordt bepaald…", locationFound: "Je locatie staat op de kaart.", locationUnavailable: "Je locatie kon niet worden bepaald.", mapUnavailable: "De kaart kon niet worden geladen. Je kunt de verhalen hieronder blijven lezen.", route: "Wandelroute" }
+  : { mapTitle: `Map of ${walk.name}`, showLocation: "Show my location", loading: "Loading map…", locationLoading: "Determining your location…", locationFound: "Your location is shown on the map.", locationUnavailable: "Your location could not be determined.", mapUnavailable: "The map could not be loaded. You can still read the stories below.", route: "Walking route" };
 const pageCopy = lang === "nl"
-  ? { eyebrow: "Wandeling 01 · Dijlevallei", title: "Wijgmaalbroek", intro: "Volg het ritme van water, grasland en struiken. Onderweg vertellen vier plekken iets meer over dit stukje Dijlevallei.", mapEyebrow: "Verken onderweg", mapTitle: "Vier verhalen op de kaart", mapText: "Tik op een punt of kies een verhaal hieronder. Je locatie blijft alleen op je toestel.", storiesEyebrow: "Luister en kijk", storiesTitle: "Vier plekken om even stil te staan", listen: "Beluister dit verhaal", stop: "Stop voorlezen", voiceNote: "Voorlezen gebeurt met de stem die op je toestel beschikbaar is.", openStory: "Bekijk dit verhaal" }
-  : { eyebrow: "Walk 01 · Dijle valley", title: "Wijgmaalbroek", intro: "Follow the rhythm of water, grassland and shrubs. Along the way, four places reveal more about this corner of the Dijle valley.", mapEyebrow: "Explore as you go", mapTitle: "Four stories on the map", mapText: "Tap a point or choose a story below. Your location stays on your device.", storiesEyebrow: "Listen and look", storiesTitle: "Four places to pause", listen: "Listen to this story", stop: "Stop reading", voiceNote: "Reading uses a voice available on your device.", openStory: "View this story" };
-const imageById = {
+  ? { mapEyebrow: "Verken onderweg", mapTitle: "Verhalen op de kaart", mapText: "Tik op een punt of kies een verhaal hieronder. Je locatie blijft alleen op je toestel.", storiesEyebrow: "Luister en kijk", storiesTitle: "Plekken om even stil te staan", listen: "Beluister dit verhaal", stop: "Stop voorlezen", voiceNote: "Voorlezen gebeurt met de stem die op je toestel beschikbaar is.", openStory: "Bekijk dit verhaal" }
+  : { mapEyebrow: "Explore as you go", mapTitle: "Stories on the map", mapText: "Tap a point or choose a story below. Your location stays on your device.", storiesEyebrow: "Listen and look", storiesTitle: "Places to pause", listen: "Listen to this story", stop: "Stop reading", voiceNote: "Reading uses a voice available on your device.", openStory: "View this story" };
+const storyImages = import.meta.glob<string>("../../data/*/images/**/*.{jpg,jpeg,png,webp}", { eager: true, import: "default", query: "?url" });
+const imageById: Record<string, { src: string }> = {
   "start-wijgmaalbroek": startImage,
   steenuil: owlImage,
   icarusblauwtje: butterflyImage,
@@ -37,36 +56,60 @@ const imageById = {
 };
 ---
 
-<BaseLayout lang={lang} title={`${pageCopy.title} | Natuurpunt Leuven`} description={pageCopy.intro} canonicalPath={pagePath} alternatePath={alternatePath}>
+<BaseLayout lang={lang} title={`${walk.name} | Natuurpunt Leuven`} description={copy.intro} canonicalPath={pagePath} alternatePath={alternatePath}>
   <Fragment slot="head">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   </Fragment>
 
-  <SiteHeader lang={lang} page="walk" />
+  <SiteHeader lang={lang} page="walk" alternatePath={alternatePath} />
 
   <main id="main-content" class="walk-page">
     <section class="walk-page-intro">
       <div class="shell walk-page-intro__grid">
         <div class="section-intro section-intro--wide">
           <a class="back-link" href={`${homePath}#walks`}>← {ui["navigation.walks"]}</a>
-          <p class="eyebrow">{pageCopy.eyebrow}</p>
-          <h1>{pageCopy.title}</h1>
-          <p>{pageCopy.intro}</p>
+
+          <h1>{walk.name}</h1>
+          <p>{copy.intro}</p>
         </div>
-        <div class="walk-page-intro__counter" aria-label={pageCopy.mapTitle}>
-          <strong>4</strong>
+        {stories.length > 0 && <div class="walk-page-intro__counter">
+          <strong>{stories.filter((story) => story.number !== 0).length}</strong>
           <span>{lang === "nl" ? "luisterplekken onderweg" : "listening stops along the way"}</span>
-        </div>
+        </div>}
       </div>
     </section>
 
-    <section class="walk-map-section">
+    <section class="shell walk-profiles" aria-labelledby="walk-profiles-title">
+      <h2 id="walk-profiles-title">{nl ? "Kies hoe je wandelt" : "Choose how to explore"}</h2>
+      {hasProfiles ? <div class="walk-profiles__grid" role="group" aria-label={nl ? "Kies je profiel" : "Choose your profile"}>
+        <button class="walk-profile-choice" type="button" data-choose-profile="adults" aria-pressed="true">
+          <strong>{nl ? "Natuurbeleving" : "Experience nature"}</strong><span>{copy.adults}</span>
+        </button>
+        <button class="walk-profile-choice" type="button" data-choose-profile="children" aria-pressed="false">
+          <strong>{nl ? "Snu!t – dierenzoektocht" : "Snu!t – wildlife trail"}</strong><span>{copy.children}</span>
+        </button>
+      </div> : <div class="walk-profiles__grid">
+        <details open>
+          <summary>{nl ? "Volwassenen · Gezondheid en natuurbeleving" : "Adults · Wellbeing and nature"}</summary>
+          <p>{copy.adults}</p>
+          <a class="text-link" href={sitePath(nl ? "health/" : "en/health/")}>{ui["navigation.health"]}</a>
+        </details>
+        <details>
+          <summary>{nl ? "Kinderen · Natuur ontdekken" : "Children · Explore nature"}</summary>
+          <p>{copy.children}</p>
+        </details>
+      </div>}
+    </section>
+
+    <PracticalInfo {lang} {details} {copy} {distance} {start} />
+
+    <section class="walk-map-section" id="walk-map">
       <div class="shell walk-map-layout">
         <div class="walk-map-copy">
           <p class="eyebrow">{pageCopy.mapEyebrow}</p>
-          <h2>{pageCopy.mapTitle}</h2>
-          <p>{pageCopy.mapText}</p>
+          <h2>{stories.length ? pageCopy.mapTitle : mapStrings.route}</h2>
+          <p>{stories.length ? pageCopy.mapText : (nl ? "Bekijk het traject en toon je locatie op de kaart." : "View the route and show your location on the map.")}</p>
           <button class="button button--primary" id="show-walk-location" type="button"><span class="location-dot" aria-hidden="true"></span>{mapStrings.showLocation}</button>
           <p class="walk-map-copy__note" id="walk-map-status" aria-live="polite">{mapStrings.loading}</p>
         </div>
@@ -76,7 +119,7 @@ const imageById = {
       </div>
     </section>
 
-    <section class="section poi-stories" aria-labelledby="poi-stories-title">
+    {stories.length > 0 && <section class="section poi-stories" aria-labelledby="poi-stories-title">
       <div class="shell">
         <div class="section-intro section-intro--wide">
           <p class="eyebrow">{pageCopy.storiesEyebrow}</p>
@@ -84,54 +127,105 @@ const imageById = {
         </div>
         <div class="poi-story-grid">
           {stories.map((story, index) => {
-            const image = imageById[story.id];
+            const image = story.image
+              ? storyImages[`../../data/${walk.id}/images/${story.image}`]
+              : !hasProfiles && walk.id === "wijgmaalbroek" ? imageById[story.id]?.src : undefined;
+            const profiles = hasProfiles ? ["adults", "children"] as const : ["adults"] as const;
             return (
-              <article class="poi-story" id={`poi-${story.id}`} style={`--poi-image: url(${image.src})`}>
+              <article class:list={["poi-story", { "poi-story--photo": image }]} id={`poi-${story.id}`} tabindex="-1" style={image ? `--poi-image: url(${image})` : undefined}>
                 <div class="poi-story__content">
-                  <p class="poi-story__label"><span>{String(index + 1).padStart(2, "0")}</span>{story.label}</p>
-                  <h3>{story.title}</h3>
-                  <div class="poi-audio" data-audio-story data-language={lang} data-transcript={story.text}>
-                    <p class="poi-audio__transcript" data-transcript-display>{story.text}</p>
-                    <button class="poi-audio__button" type="button" data-speech-button aria-pressed="false">
-                      <span class="poi-audio__icon" aria-hidden="true">▶</span>
-                      <span data-speech-label>{pageCopy.listen}</span>
-                    </button>
-                    <p class="poi-audio__note">{pageCopy.voiceNote}</p>
-                  </div>
+                  <p class="poi-story__label"><span>{String(storyNumber(story, index)).padStart(2, "0")}</span>{story.label}</p>
+                  {profiles.map((profile) => {
+                    const child = profile === "children";
+                    const title = child ? story.childrenTitle ?? story.title : story.title;
+                    const transcript = child ? story.children ?? story.text : story.text;
+                    const activity = child ? story.childrenActivity : undefined;
+                    const links = child ? story.childrenLinks : story.links;
+                    const audioPath = story.audio?.[profile];
+                    const narration = (audioPath ? walkAudio[`../../data/${walk.id}/${audioPath}`] : undefined)
+                      ?? (!child ? walkAudio[`${audioRoot}/${lang}/${story.id}.mp3`] : undefined);
+                    const naturePath = !child && story.audio?.adultNature ? story.audio.adultNature : story.audio?.nature;
+                    const natureSound = naturePath ? walkAudio[`../../data/${walk.id}/${naturePath}`] : walkAudio[`${audioRoot}/nature/${story.id}.mp3`];
+                    return <div data-poi-profile={profile} hidden={child}>
+                      <h3>{title}</h3>
+                      <div class="poi-audio" data-audio-story data-language={lang} data-transcript={transcript}>
+                        <p class="poi-audio__transcript">{transcript}</p>
+                        {activity && <p class="poi-child-task"><strong>{nl ? "Opdracht" : "Activity"}</strong> {activity}</p>}
+                        {!hasProfiles && story.children && <details class="poi-child-activity">
+                          <summary>{nl ? "Voor kinderen" : "For children"}</summary>
+                          <p>{story.children}</p>
+                        </details>}
+                        {narration
+                          ? <audio controls preload="none" src={narration} aria-label={pageCopy.listen}></audio>
+                          : <button class="poi-audio__button" type="button" data-speech-button aria-pressed="false" hidden>
+                              <span class="poi-audio__icon" aria-hidden="true">▶</span>
+                              <span data-speech-label>{pageCopy.listen}</span>
+                            </button>}
+                        {narration && story.aiNarration && <p class="poi-audio__note">{nl ? "Ingesproken met een AI-stem." : "Narrated by an AI-generated voice."}</p>}
+                        {!narration && <p class="poi-audio__note" data-speech-note hidden>{pageCopy.voiceNote}</p>}
+                        {natureSound && <div class="poi-nature-sound">
+                          <p>{nl ? "Natuurgeluid" : "Nature sound"}</p>
+                          <audio controls preload="none" src={natureSound} aria-label={nl ? "Natuurgeluid" : "Nature sound"}></audio>
+                          {story.soundCredit && <p class="poi-audio__note">
+                            {story.soundSource ? <a href={story.soundSource}>{story.soundCredit}</a> : story.soundCredit}
+                          </p>}
+                        </div>}
+                        {links?.length && <ul class="poi-media-links">
+                          {links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}
+                        </ul>}
+                      </div>
+                    </div>;
+                  })}
+                  <a class="poi-story__back" href="#walk-map">{nl ? "Terug naar de kaart" : "Back to the map"}</a>
                 </div>
               </article>
             );
           })}
         </div>
       </div>
-    </section>
+    </section>}
   </main>
 
   <SiteFooter lang={lang} />
 
-  <script define:vars={{ routeGeoJson, poiGeoJson, stories, mapStrings, pageCopy }}>
+  <script define:vars={{ routeGeoJson, poiGeoJson, stories, mapStrings, pageCopy, walkId: walk.id }}>
     const mapElement = document.getElementById("walk-route-map");
     const statusElement = document.getElementById("walk-map-status");
     const locationButton = document.getElementById("show-walk-location");
     const Leaflet = window.L;
+    let selectedProfile = "adults";
+    const mapPoiTitles = [];
+    const profileTitle = (story) => selectedProfile === "children" ? story.childrenTitle || story.title : story.title;
 
     if (mapElement && Leaflet) {
       const map = Leaflet.map(mapElement, { zoomControl: true, scrollWheelZoom: false });
       Leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
       const routeHalo = Leaflet.geoJSON(routeGeoJson, { style: (feature) => ({ color: "#ffffff", weight: feature?.properties?.type === "Variant" ? 8 : 10, opacity: 0.95, dashArray: feature?.properties?.type === "Variant" ? "8 8" : undefined }) }).addTo(map);
       Leaflet.geoJSON(routeGeoJson, { style: (feature) => ({ color: "#147a42", weight: feature?.properties?.type === "Variant" ? 3.5 : 5, opacity: 0.98, dashArray: feature?.properties?.type === "Variant" ? "8 8" : undefined, lineCap: "round", lineJoin: "round" }) }).addTo(map);
-      const storyForName = (name) => stories.find((story) => story.sourceName === name);
+      const storyForFeature = (feature) => stories.find((story) => story.id === feature?.properties?.poi_id || (story.sourceName && story.sourceName === feature?.properties?.Name));
       Leaflet.geoJSON(poiGeoJson, {
         pointToLayer(feature, latlng) {
-          const story = storyForName(feature?.properties?.Name);
-          const index = stories.findIndex((item) => item.id === story?.id) + 1;
-          return Leaflet.marker(latlng, { icon: Leaflet.divIcon({ className: "walk-poi-marker-wrap", html: `<button class="walk-poi-marker" type="button" aria-label="${story?.title || feature?.properties?.Name || ""}">${index}</button>`, iconSize: [38, 38], iconAnchor: [19, 19] }) });
+          const story = storyForFeature(feature);
+          const index = story.number ?? stories.findIndex((item) => item.id === story?.id) + 1;
+          const button = document.createElement("button");
+          button.className = "walk-poi-marker";
+          button.type = "button";
+          button.setAttribute("aria-label", profileTitle(story));
+          button.textContent = String(index);
+          return Leaflet.marker(latlng, { keyboard: false, icon: Leaflet.divIcon({ className: "walk-poi-marker-wrap", html: button, iconSize: [38, 38], iconAnchor: [19, 19] }) });
         },
         onEachFeature(feature, layer) {
-          const story = storyForName(feature?.properties?.Name);
+          const story = storyForFeature(feature);
           if (!story) return;
-          layer.bindTooltip(story.title, { direction: "top", offset: [0, -20] });
-          layer.on("click", () => document.getElementById(`poi-${story.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+          const tooltip = document.createElement("span");
+          tooltip.textContent = profileTitle(story);
+          mapPoiTitles.push({ story, tooltip, layer });
+          layer.bindTooltip(tooltip, { direction: "top", offset: [0, -20] });
+          layer.on("click", () => {
+            const article = document.getElementById(`poi-${story.id}`);
+            article?.focus({ preventScroll: true });
+            article?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+          });
         }
       }).addTo(map);
       if (routeHalo.getBounds().isValid()) map.fitBounds(routeHalo.getBounds(), { padding: [28, 28] });
@@ -148,6 +242,9 @@ const imageById = {
       locationButton?.addEventListener("click", () => { statusElement.textContent = mapStrings.locationLoading; locationButton.disabled = true; map.locate({ setView: true, maxZoom: 16, enableHighAccuracy: true }); });
       mapElement.addEventListener("focusin", () => map.scrollWheelZoom.enable());
       mapElement.addEventListener("mouseleave", () => map.scrollWheelZoom.disable());
+    } else {
+      statusElement.textContent = mapStrings.mapUnavailable;
+      if (locationButton) locationButton.disabled = true;
     }
 
     let activeUtterance;
@@ -160,13 +257,41 @@ const imageById = {
       if (label) label.textContent = pageCopy.listen;
       activeStory = undefined; activeUtterance = undefined;
     };
+    const profileChoices = document.querySelectorAll("[data-choose-profile]");
+    const profileKey = `walk-profile:${walkId}`;
+    const chooseProfile = (profile) => {
+      if (profile !== "adults" && profile !== "children") return;
+      if (profile !== selectedProfile) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        clearActiveStory();
+        document.querySelectorAll(".poi-story audio").forEach((audio) => audio.pause());
+      }
+      selectedProfile = profile;
+      profileChoices.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.chooseProfile === selectedProfile));
+      });
+      document.querySelectorAll("[data-poi-profile]").forEach((panel) => {
+        panel.hidden = panel.dataset.poiProfile !== selectedProfile;
+      });
+      mapPoiTitles.forEach(({ story, tooltip, layer }) => {
+        tooltip.textContent = profileTitle(story);
+        layer.getElement()?.querySelector("button")?.setAttribute("aria-label", profileTitle(story));
+      });
+      try { sessionStorage.setItem(profileKey, profile); } catch { /* Storage is optional. */ }
+    };
+    if (profileChoices.length) {
+      try { chooseProfile(sessionStorage.getItem(profileKey) || "adults"); } catch { /* Default profile remains visible. */ }
+      profileChoices.forEach((choice) => choice.addEventListener("click", () => chooseProfile(choice.dataset.chooseProfile)));
+    }
     document.querySelectorAll("[data-audio-story]").forEach((storyElement) => {
       const transcript = storyElement.dataset.transcript || "";
       const language = storyElement.dataset.language || "nl";
       const button = storyElement.querySelector("[data-speech-button]");
       const label = storyElement.querySelector("[data-speech-label]");
-      button?.addEventListener("click", () => {
-        if (!("speechSynthesis" in window)) return;
+      if (!button || !("speechSynthesis" in window)) return;
+      button.hidden = false;
+      storyElement.querySelector("[data-speech-note]").hidden = false;
+      button.addEventListener("click", () => {
         if (activeStory === storyElement) { window.speechSynthesis.cancel(); clearActiveStory(); return; }
         window.speechSynthesis.cancel(); clearActiveStory();
         activeStory = storyElement;
@@ -174,7 +299,7 @@ const imageById = {
         const voice = window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith(utterance.lang.slice(0, 2)));
         if (voice) utterance.voice = voice;
         button.setAttribute("aria-pressed", "true"); button.querySelector(".poi-audio__icon").textContent = "■"; if (label) label.textContent = pageCopy.stop;
-        utterance.onend = clearActiveStory; utterance.onerror = clearActiveStory; window.speechSynthesis.speak(utterance);
+        utterance.onend = utterance.onerror = () => { if (activeUtterance === utterance) clearActiveStory(); }; window.speechSynthesis.speak(utterance);
       });
     });
   </script>

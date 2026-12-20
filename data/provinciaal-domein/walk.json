@@ -1,0 +1,26 @@
+{
+  "id": "provinciaal-domein",
+  "source": "https://www.vlaamsbrabant.be/binaries/routeplan-bereikbaarheid-provinciedomein-kessel-lo-2019_tcm5-8187.pdf",
+  "content": {
+    "nl": {
+      "intro": "In het Provinciedomein Kessel-Lo liggen vijvers, graszones en speelplekken vlak bij elkaar. Langs het water vind je ook rustige stukken tussen de recreatiezones.",
+      "adults": "Wandel op je eigen tempo langs het water en neem de tijd om te kijken hoe licht en wind het oppervlak veranderen.",
+      "children": "Zoek vanaf het pad drie dingen die aan de rand van het water leven of groeien. Teken er thuis eentje uit je hoofd.",
+      "accessibility": "Het domein heeft verschillende ingangen. Ondergrond en drempels van deze specifieke lus moeten nog worden nagekeken.",
+      "footwear": "Comfortabele wandelschoenen.",
+      "arrival": "Provinciedomein Kessel-Lo, Holsbeeksesteenweg 21.",
+      "parking": "Onder meer P3, Holsbeeksesteenweg 55. Bekijk het routeplan voor de andere parkings.",
+      "transit": "Plan vanaf station Leuven je busrit naar het domein met De Lijn."
+    },
+    "en": {
+      "intro": "Kessel-Lo Provincial Park brings together ponds, lawns and play areas. Quieter waterside stretches sit between the busier recreation areas.",
+      "adults": "Set your own pace along the water and take time to see how light and wind change its surface.",
+      "children": "From the path, find three things that live or grow by the water. Draw one from memory when you get home.",
+      "accessibility": "The park has several entrances. Surfaces and steps on this loop have yet to be checked.",
+      "footwear": "Comfortable walking shoes.",
+      "arrival": "Kessel-Lo Provincial Park, Holsbeeksesteenweg 21.",
+      "parking": "One option is P3 at Holsbeeksesteenweg 55. See the access map for other car parks.",
+      "transit": "Use De Lijn to plan a bus from Leuven station to the park."
+    }
+  }
+}

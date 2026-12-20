@@ -1,0 +1,73 @@
+---
+import { getWalkDetails } from "../data/walk-details";
+
+type Details = ReturnType<typeof getWalkDetails>;
+interface Props {
+  lang: "nl" | "en";
+  details: Details;
+  copy: Details["content"]["nl"];
+  distance?: number;
+  start?: [number, number];
+}
+
+const { lang, details, copy, distance, start } = Astro.props;
+const nl = lang === "nl";
+const pending = nl ? "Nog te verifiëren" : "Yet to be verified";
+const difficulty = nl
+  ? { easy: "Makkelijk", moderate: "Gemiddeld", challenging: "Uitdagend" }
+  : { easy: "Easy", moderate: "Moderate", challenging: "Challenging" };
+const difficultyRating = typeof details.difficulty === "number" ? details.difficulty : undefined;
+const difficultyLabel = typeof details.difficulty === "string" ? difficulty[details.difficulty] : pending;
+const duration = details.durationMinutes ?? (distance === undefined ? undefined : Math.max(5, Math.round(distance / 4 * 12) * 5));
+const distanceLabel = distance === undefined ? pending : `${new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(distance)} km`;
+const routeFacts = [
+  [nl ? "Afstand" : "Distance", distanceLabel],
+  [nl ? "Wandeltijd" : "Walking time", duration === undefined ? pending : `${details.durationMinutes == null ? (nl ? "Ca. " : "Approx. ") : ""}${duration} min`],
+  [nl ? "Schoeisel" : "Footwear", copy.footwear]
+];
+const arrivalFacts = [
+  [nl ? "Locatie" : "Location", copy.arrival],
+  [nl ? "Parkeren" : "Parking", copy.parking ?? pending],
+  [nl ? "Openbaar vervoer" : "Public transport", copy.transit ?? pending]
+];
+const directions = start && `https://www.google.com/maps/dir/?api=1&destination=${start[1]},${start[0]}`;
+---
+
+<section class="shell walk-practical" aria-labelledby="practical-title">
+  <h2 id="practical-title">{nl ? "Praktische informatie" : "Practical information"}</h2>
+  <div class="walk-practical__grid">
+    <div>
+      <h3>{nl ? "Route en toegankelijkheid" : "Route and accessibility"}</h3>
+      <dl>
+        {routeFacts.slice(0, 2).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        <div>
+          <dt>{nl ? "Moeilijkheid" : "Difficulty"}</dt>
+          <dd>
+            {difficultyRating ? <span class="walk-difficulty" aria-label={`${difficultyRating} ${nl ? "op" : "out of"} 5`} role="img">
+              {Array.from({ length: 5 }, (_, i) => <svg class:list={["walk-difficulty__boot", { "walk-difficulty__boot--filled": i < difficultyRating }]} width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 3h7v7l3 3 4.5.7a3 3 0 0 1 2.5 3V20H3v-6l1-4V3Z" />
+                <path class="walk-difficulty__sole" d="M3 17.5h18M6 20v1m4-1v1m4-1v1m4-1v1" />
+                <path class="walk-difficulty__laces" d="m9 8 3 1m-2 2 3 1" />
+              </svg>)}
+            </span> : difficultyLabel}
+          </dd>
+        </div>
+        {routeFacts.slice(2).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+      {details.durationMinutes == null && duration !== undefined && <p class="walk-practical__note">
+        {nl ? "Schatting voor de hoofdroute bij 4 km/u, zonder pauzes." : "Estimate for the main route at 4 km/h, excluding breaks."}
+      </p>}
+      <p>{copy.accessibility}</p>
+    </div>
+    <div>
+      <h3>{nl ? "Hoe geraak je er?" : "Getting there"}</h3>
+      <dl>
+        {arrivalFacts.map(([label, value]) => value && <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+      {directions && <p><a href={directions}>{details.start ? (nl ? "Route naar het vertrekpunt" : "Directions to the starting point") : (nl ? "Route naar het eerste punt op de kaart" : "Directions to the first point on the map")}</a></p>}
+      <p><a href={details.transitPlannerUrl ?? `https://www.delijn.be/${lang}/routeplanner/`}>{details.transitPlannerUrl ? (nl ? "Plan je OV-route naar het vertrekpunt (De Lijn)" : "Plan public transport to the starting point (De Lijn)") : (nl ? "Plan je busrit (De Lijn)" : "Plan your bus trip (De Lijn)")}</a></p>
+      {details.visitSource && <p><a href={details.visitSource}>{nl ? "Officiële info over bereikbaarheid" : "Official visitor directions"}</a></p>}
+      <p><a href={details.source}>{nl ? "Officiële info over het gebied" : "Official information about the area"}</a></p>
+    </div>
+  </div>
+</section>

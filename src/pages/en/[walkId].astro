@@ -1,0 +1,12 @@
+---
+import WalkPage from "../../components/WalkPage.astro";
+import { walks } from "../../data/walks";
+
+export function getStaticPaths() {
+  return walks.map((walk) => ({ params: { walkId: walk.id }, props: { walk } }));
+}
+
+const { walk } = Astro.props;
+---
+
+<WalkPage lang="en" walk={walk} />

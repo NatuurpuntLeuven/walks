@@ -5,7 +5,7 @@ import heroImage from "../../data/wijgmaalbroek/images/koekoeksbloem-kevin-feyto
 import contentNl from "../i18n/content.nl.json";
 import contentEn from "../i18n/content.en.json";
 import { walks } from "../data/walks";
-import { sitePath } from "../lib/urls";
+import { sitePath, walkPath } from "../lib/urls";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
@@ -22,7 +22,6 @@ const homePath = sitePath(lang === "nl" ? "" : "en/");
 const alternatePath = sitePath(lang === "nl" ? "en/" : "");
 const mapPath = sitePath(lang === "nl" ? "map/" : "en/map/");
 const healthPath = sitePath(lang === "nl" ? "health/" : "en/health/");
-const wijgmaalbroekPath = sitePath(lang === "nl" ? "wijgmaalbroek/" : "en/wijgmaalbroek/");
 ---
 
 <BaseLayout
@@ -142,7 +141,7 @@ const wijgmaalbroekPath = sitePath(lang === "nl" ? "wijgmaalbroek/" : "en/wijgma
               <div class="walk-card__body">
                 <h3>{walk.name}</h3>
                 <p>{copy.walks.status}</p>
-                {walk.id === "wijgmaalbroek" && <a class="walk-card__link" href={wijgmaalbroekPath}>{copy.walks.detailAction} <span aria-hidden="true">→</span></a>}
+                <a class="walk-card__link" href={walkPath(lang, walk.id)}>{copy.walks.detailAction} <span aria-hidden="true">→</span></a>
               </div>
               <div class="walk-card__route" aria-hidden="true">
                 <svg viewBox="0 0 160 46" preserveAspectRatio="none">

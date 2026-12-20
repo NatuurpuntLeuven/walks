@@ -1,0 +1,230 @@
+[
+  {
+    "id": "start-wijgmaalbroek",
+    "number": 0,
+    "sourceName": "Start - Natuurpunt.hoeve",
+    "label": "Vertrekpunt",
+    "title": "Welkom in Wijgmaalbroek",
+    "text": "Vertrek aan de Natuurpunt.hoeve en volg het ritme van water, grasland en struiken. Dit natuurgebied ligt in de Dijlevallei, tussen Wijgmaal en Rotselaar. Wandelen is een eenvoudige manier om meer te bewegen. Tijd doorbrengen in groen kan ook helpen om te ontspannen. Kies een tempo dat prettig aanvoelt en geef jezelf onderweg tijd om even stil te staan.",
+    "childrenTitle": "Snu!t – op dierenzoektocht",
+    "children": "Welkom, jonge snuiter! Vandaag zoeken we naar de dieren van Wijgmaalbroek. Natuurpunt zorgt voor hun thuis met heggen, houtkanten en poelen. Vrijwilligers helpen populierenbossen veranderen in gevarieerde bossen en maaien graslanden zodat bloemen weer kunnen groeien. Tik onderweg op de nummers op de kaart en ontdek negen dierenpaspoorten.",
+    "childrenActivity": "Zoek bij de hoeve drie dingen die dieren een schuilplaats of voedsel kunnen geven.",
+    "audio": {
+      "adults": "audio/nl/adults/start-wijgmaalbroek.mp3",
+      "children": "audio/nl/children/start-wijgmaalbroek.mp3",
+      "nature": "audio/nature/hoeve-ambiance.mp3"
+    }
+  },
+  {
+    "id": "steenuil",
+    "number": 1,
+    "sourceName": "Steenuil",
+    "label": "Stop",
+    "title": "Kleine uil, groot karakter",
+    "text": "De steenuil houdt van kleinschalig boerenland met hagen, oude bomen en rustige hoekjes. Ook hier werd de soort gemeld op Waarnemingen.be. Kijk vanaf het pad naar een laag paaltje of een holte in een oude boom. Zelfs wanneer je de uil niet ziet, kan je ontdekken waarom dit landschap voor hem geschikt is. Neem er rustig de tijd voor.",
+    "childrenTitle": "Een uiltje met groot karakter",
+    "children": "De steenuil is een kleine uil met opvallende gele ogen. Hij kijkt graag uit vanaf een paaltje of een tak. Oude bomen en rustige hoekjes zijn voor hem belangrijk. Soms laat hij zich ook overdag zien.",
+    "childrenActivity": "Wijs een paaltje aan waar een steenuil goed zou kunnen uitkijken. Wat zou hij vanaf daar allemaal zien?",
+    "audio": {
+      "adults": "audio/nl/adults/steenuil.mp3",
+      "children": "audio/nl/children/steenuil.mp3",
+      "nature": "audio/nature/steenuil.mp3"
+    },
+    "image": "poi/steenuil.webp",
+    "links": [
+      {
+        "label": "Steenuil bij Natuurpunt",
+        "url": "https://www.natuurpunt.be/soorten/vogels/steenuil"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Steenuil bij Natuurpunt",
+        "url": "https://www.natuurpunt.be/soorten/vogels/steenuil"
+      }
+    ]
+  },
+  {
+    "id": "grootoorvleermuis",
+    "number": 2,
+    "sourceName": "Grootoorvleermuis",
+    "label": "Stop",
+    "title": "Een groene kathedraal",
+    "text": "Kijk omhoog in de populierendreef van de Langenbos. De hoge stammen en het bladerdak kunnen aan een gotische kathedraal doen denken. Voor de grootoorvleermuis vormen dreven, hagen en andere aaneengesloten landschapselementen herkenbare vliegroutes. Wandel tussen de stammen en merk hoe licht en geluid onderweg veranderen.",
+    "childrenTitle": "Een vleermuizensnelweg",
+    "children": "De grootoorvleermuis heeft enorme oren. Als het donker wordt, helpen lange rijen bomen en hagen hem zijn weg te vinden. Deze imposante populierendreef is voor hem een beetje als een snelweg. Hij kan bovendien insecten opsporen met geluid.",
+    "childrenActivity": "Kijk omhoog en volg met je ogen de rij bomen. Hoe zou jij als vleermuis door deze dreef vliegen?",
+    "audio": {
+      "adults": "audio/nl/adults/grootoorvleermuis.mp3",
+      "children": "audio/nl/children/grootoorvleermuis.mp3",
+      "nature": "audio/nature/populierendreef.mp3"
+    }
+  },
+  {
+    "id": "wielewaal",
+    "number": 3,
+    "sourceName": "Wielewaal",
+    "label": "Stop",
+    "title": "Nostalgie in het landschap",
+    "text": "Hier tussen Langenbos en Wijgmaalbroek wisselen graslanden, houtkanten en dicht begroeide bosjes elkaar af. Doet dit landschap je ergens aan denken? Misschien aan een plek uit je jeugd. Of voel je je juist beter in een gesloten bos of een open park? Laat je blik over het landschap dwalen en ontdek wat je hier prettig vindt.",
+    "childrenTitle": "Een verborgen gele vogel",
+    "children": "De wielewaal is een zomergast. Ondanks zijn opvallende gele kleur kan het mannetje zich uitstekend verbergen tussen de bladeren. Vaak hoor je deze vogel eerder dan je hem ziet. Zijn fluitende roep klinkt in de boomkruinen.",
+    "childrenActivity": "Kijk naar de bovenste takken en luister. Hoor je een vogel? Probeer het ritme van zijn roep zacht te beschrijven.",
+    "audio": {
+      "adults": "audio/nl/adults/wielewaal.mp3",
+      "children": "audio/nl/children/wielewaal.mp3",
+      "nature": "audio/nature/wielewaal.mp3"
+    },
+    "childrenLinks": [
+      {
+        "label": "Luister naar de wielewaal",
+        "url": "https://www.youtube.com/watch?v=bpTOugqJGTc"
+      }
+    ]
+  },
+  {
+    "id": "eikelmuis",
+    "number": 4,
+    "sourceName": "Eikelmuis",
+    "label": "Stop",
+    "title": "Een natuurlijk geluidslandschap",
+    "text": "Sta even stil langs het pad richting de poelen. Hoor je een vliegtuig, verkeer, wind of geritsel? De populieren kunnen behoorlijk ruisen, zeker wanneer het waait. Laat gedurende een halve minuut de geluiden gewoon binnenkomen. Let op wat dichtbij klinkt, wat veraf klinkt en welk geluid je aangenaam vindt.",
+    "childrenTitle": "Een nachtdier met een masker",
+    "children": "De eikelmuis heeft een donkere tekening rond zijn ogen, alsof hij een masker draagt. Hij is vooral actief wanneer het donker is. Dichte struiken, houtkanten en rustige schuilplaatsen geven hem beschutting. Overdag kan hij zich goed verstoppen.",
+    "childrenActivity": "Zoek vanaf het pad een dichte struik waarin een eikelmuis zich zou kunnen verbergen. Laat zijn schuilplaats rustig.",
+    "audio": {
+      "adults": "audio/nl/adults/eikelmuis.mp3",
+      "children": "audio/nl/children/eikelmuis.mp3",
+      "nature": "audio/nature/bosrand-geluidslandschap.mp3"
+    },
+    "childrenLinks": [
+      {
+        "label": "Filmpje over de eikelmuis",
+        "url": "https://youtu.be/eB6iVNgWLlM?si=Ol7CWTfmslG77wkb"
+      }
+    ]
+  },
+  {
+    "id": "bramensprinkhaan",
+    "number": 5,
+    "sourceName": "Bramensprinkhaan",
+    "label": "Stop",
+    "title": "Van dichtbij luisteren",
+    "text": "In de omgeving van het Parkbos kan je in de zomer het fluiten van de wielewaal horen, terwijl in de ruigte ook insecten geluid maken. De bramensprinkhaan is er een mooi voorbeeld van. Blijf even staan en luister afwisselend naar hoge boomkruinen en lage begroeiing. Hoeveel verschillende lagen van geluid ontdek je?",
+    "childrenTitle": "Een muzikant in de struiken",
+    "children": "Hoor je een korte, scherpe sjirp uit het struikgewas? Dat kan de bramensprinkhaan zijn. Het mannetje maakt zijn geluid door zijn korte voorvleugels langs elkaar te wrijven. Zo kan hij van tussen de bladeren opvallen zonder zich te hoeven tonen.",
+    "childrenActivity": "Luister vanuit het pad naar het struikgewas. Kun je raden uit welke richting een insectengeluid komt?",
+    "audio": {
+      "adults": "audio/nl/adults/bramensprinkhaan.mp3",
+      "children": "audio/nl/children/bramensprinkhaan.mp3",
+      "nature": "audio/nature/bramensprinkhaan.mp3",
+      "adultNature": "audio/nature/wielewaal.mp3"
+    },
+    "links": [
+      {
+        "label": "Luister naar de wielewaal",
+        "url": "https://www.youtube.com/watch?v=bpTOugqJGTc"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Luister naar de bramensprinkhaan",
+        "url": "https://www.youtube.com/watch?v=avUZ7jO4_0Q"
+      }
+    ]
+  },
+  {
+    "id": "sleedoornpage",
+    "number": 6,
+    "sourceName": "Sleedoornpage",
+    "label": "Stop",
+    "title": "Een bosbad onderweg",
+    "text": "Vertraag je pas en zet je zintuigen op scherp. Kijk naar de vormen van knotwilgen en zoek vanuit het pad naar holtes in oude stammen. Merk bij het insectenhotel hoe kleine openingen beschutting bieden aan wilde bijen. Let op de afwisseling tussen licht, schaduw en open ruimte. Geef jezelf enkele minuten om deze details te ontdekken.",
+    "childrenTitle": "Een vlinder in een doornstruik",
+    "children": "Natuurpunt heeft sleedoorn aangeplant voor de sleedoornpage. Deze vlinder is moeilijk te zien. In de winter kan je soms piepkleine witte eitjes ontdekken op de sleedoorntakken, vaak bij een vertakking. Daar kunnen de eitjes de winter doorbrengen.",
+    "childrenActivity": "Bekijk vanaf het pad de vertakkingen van een sleedoorn, zonder de doornige struik aan te raken. Vind je een klein wit stipje?",
+    "audio": {
+      "adults": "audio/nl/adults/sleedoornpage.mp3",
+      "children": "audio/nl/children/sleedoornpage.mp3",
+      "nature": "audio/nature/insecten-en-wind.mp3"
+    },
+    "childrenLinks": [
+      {
+        "label": "Bekijk de eitjes van de sleedoornpage",
+        "url": "https://vlinderstichting.nl/week-van-de-sleedoornpage/"
+      }
+    ]
+  },
+  {
+    "id": "kamsalamander",
+    "number": 7,
+    "sourceName": "Kamsalamander",
+    "label": "Stop",
+    "title": "Een bosbad bij de poelen",
+    "text": "Kijk naar de takkenrillen en het dode hout langs het pad. Voor veel dieren zijn dat schuilplaatsen, ook in de winter. Verderop liggen poelen die vrijwilligers onderhouden voor amfibieën zoals de kamsalamander. In combinatie met houtwallen, knotwilgen en bloemrijke graslanden vormen ze een gevarieerd leefgebied. Sta bij het water even stil en kijk wat er allemaal beweegt.",
+    "childrenTitle": "Een draakje in het water",
+    "children": "De kamsalamander heeft in de paartijd een opvallende kam op zijn rug. Hij heeft schoon water nodig om zich voort te planten en beschutte plekjes op het land. De vrijwilligers van Natuurpunt maken hier poelen en zorgen voor schuilplaatsen onder takken en dood hout.",
+    "childrenActivity": "Kijk vanaf het pad naar een poel en wijs een goede schuilplaats voor een salamander aan. Laat het water en zijn bewoners met rust.",
+    "audio": {
+      "adults": "audio/nl/adults/kamsalamander.mp3",
+      "children": "audio/nl/children/kamsalamander.mp3",
+      "nature": "audio/nature/poel-ambiance.mp3"
+    }
+  },
+  {
+    "id": "bever",
+    "number": 8,
+    "sourceName": "Bever",
+    "label": "Stop",
+    "title": "Het Rottenbos in verandering",
+    "text": "Het Rottenbos was een populierenaanplant. Natuurpunt vormt het geleidelijk om tot een gevarieerd inheems bos, laat omgevallen bomen liggen, verwijdert uitheemse planten en werkt aan het herstel van de waterhuishouding. Ook de bever voelt zich hier thuis. Wat zie je als je even aandachtig kijkt? Een bos in verandering kan verrassend veel leven herbergen.",
+    "childrenTitle": "Een bouwer met sterke tanden",
+    "children": "De bever voelt zich thuis in het Rottenbos. Met zijn sterke snijtanden kan hij takken en boomstammen knagen. Hij is aangepast aan het leven in en bij het water. Sporen van een bever kunnen je helpen ontdekken dat hij in de buurt leeft, zelfs wanneer je hem niet ziet.",
+    "childrenActivity": "Zoek vanaf het pad naar een mogelijk knaagspoor of een tak in de buurt van het water. Blijf op afstand van oevers en schuilplaatsen.",
+    "audio": {
+      "adults": "audio/nl/adults/bever.mp3",
+      "children": "audio/nl/children/bever.mp3",
+      "nature": "audio/nature/water-en-bever.mp3"
+    },
+    "links": [
+      {
+        "label": "Filmpje over de bever",
+        "url": "https://youtu.be/l5rkPOesOHs"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Filmpje over de bever",
+        "url": "https://youtu.be/l5rkPOesOHs"
+      }
+    ]
+  },
+  {
+    "id": "grote-bonte-specht",
+    "number": 9,
+    "sourceName": "Grote Bonte Specht",
+    "label": "Stop",
+    "title": "Even rust op de bank",
+    "text": "Onze laatste stop. Luister naar het ritme van de grote bonte specht. Zijn korte roffel klinkt door het bos. Neem even de tijd voor jezelf op de bank of bij het kerkhof. Hoe voel je je nu tegenover het begin van de wandeling? Wandel daarna op je eigen tempo terug naar de hoeve.",
+    "childrenTitle": "De drummer van het bos",
+    "children": "De grote bonte specht kan razendsnel met zijn snavel tegen een boom roffelen. Zo laat hij andere spechten horen dat hij er is. Met zijn snavel zoekt hij ook voedsel en maakt hij nestholtes. Dit is ons laatste dierenpaspoort voordat we terug naar de hoeve wandelen.",
+    "childrenActivity": "Tik zachtjes met je vingers op je hand en probeer een spechtenroffel na te doen. Hoeveel dierenpaspoorten heb je ontdekt?",
+    "audio": {
+      "adults": "audio/nl/adults/grote-bonte-specht.mp3",
+      "children": "audio/nl/children/grote-bonte-specht.mp3",
+      "nature": "audio/nature/grote-bonte-specht.mp3"
+    },
+    "links": [
+      {
+        "label": "Luister naar het roffelen van de specht",
+        "url": "https://youtu.be/2LboMkEoliA?si=C1YxK18n9IKV0QuT"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Luister naar het roffelen van de specht",
+        "url": "https://youtu.be/2LboMkEoliA?si=C1YxK18n9IKV0QuT"
+      }
+    ]
+  }
+]

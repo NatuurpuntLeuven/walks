@@ -4,16 +4,44 @@
   "status": "draft",
   "distanceKm": null,
   "durationMinutes": null,
-  "difficulty": null,
+  "difficulty": 2,
   "surface": [],
   "accessibility": [],
   "lastVerified": null,
   "files": {
     "route": "route.geojson",
-    "pois": "poi.geojson",
+    "pois": "pois/poi.geojson",
     "gpx": "route_download.gpx"
   },
   "media": {
     "heroImage": null
-  }
+  },
+  "source": "https://www.rotselaar.be/activiteit/wijgmaalbroek",
+  "content": {
+    "nl": {
+      "intro": "Op de linkeroever van de Dijle ligt Wijgmaalbroek tussen Wijgmaal en Rotselaar. Langs deze wandeling wisselen nat grasland, struiken en open uitzichten elkaar af. De vallei vormt ook een doortrekroute voor vogels.",
+      "adults": "Neem de tijd om te kijken, luisteren en de natuur bewust te beleven. Ontdek onderweg wat het landschap met je doet.",
+      "children": "Snu!t – dierenzoektocht. Start aan de Natuurpunt.hoeve en ontdek onderweg negen dierenpaspoorten. Kijk, luister en speur vanaf het pad.",
+      "accessibility": "In dit natte landschap kunnen onverharde stukken modderig worden. Geschiktheid voor een rolstoel of kinderwagen is nog niet nagekeken.",
+      "footwear": "Stevige wandelschoenen met profiel.",
+      "arrival": "Natuurpunt.hoeve, Langenbos 8, 3018 Wijgmaal.",
+      "parking": "Beperkte parkeermogelijkheden.",
+      "transit": "Bus 4a, halte Wijgmaal Wijveld, gevolgd door ongeveer 400 m wandelen."
+    },
+    "en": {
+      "intro": "On the west bank of the Dijle, Wijgmaalbroek lies between Wijgmaal and Rotselaar. Wet grassland, shrubs and open views alternate along the walk. The valley is also a migration corridor for birds.",
+      "adults": "Take time to look, listen and experience nature. Discover how the landscape makes you feel along the way.",
+      "children": "Snu!t – wildlife trail. Start at the Natuurpunt.hoeve and discover nine animal passports. Look, listen and explore from the path.",
+      "accessibility": "Unpaved stretches in this wet landscape can turn muddy. Wheelchair and pushchair suitability has yet to be checked.",
+      "footwear": "Sturdy walking shoes with grip.",
+      "arrival": "Natuurpunt farmhouse, Langenbos 8, 3018 Wijgmaal.",
+      "parking": "Limited parking available.",
+      "transit": "Bus 4a, stop Wijgmaal Wijveld, followed by a walk of about 400 m."
+    }
+  },
+  "start": [
+    4.699599058461899,
+    50.93389846539214
+  ],
+  "transitPlannerUrl": "https://www.delijn.be/nl/routeplanner/?aankomst=Langenbos+8&aankomstLt=50.93378&aankomstLn=4.69972&aankomstId=aGVyZTphZjpzdHJlZXRzZWN0aW9uOlYyOW1mbXQzOGRndTlxWGNUTXA2bEE6Q2dnSUJDQ1g1c21fQVJBQkdnRTQ_&aankomstType=AutosuggestEntity&aankomstLocatieType=houseNumber&aankomstAdres=3018+Leuven%2C+Belgi%C3%AB"
 }

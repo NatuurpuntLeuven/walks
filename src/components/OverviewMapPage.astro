@@ -5,7 +5,7 @@ import uiNl from "../i18n/ui.nl.json";
 import uiEn from "../i18n/ui.en.json";
 import { walks } from "../data/walks";
 import { loadOverviewRoutes } from "../data/routes";
-import { sitePath } from "../lib/urls";
+import { sitePath, walkPath } from "../lib/urls";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
@@ -21,7 +21,9 @@ const routeGeoJson = await loadOverviewRoutes();
 const mapPath = sitePath(lang === "nl" ? "map/" : "en/map/");
 const alternatePath = sitePath(lang === "nl" ? "en/map/" : "map/");
 const homePath = sitePath(lang === "nl" ? "" : "en/");
+const walkLinks = Object.fromEntries(walks.map((walk) => [walk.number, walkPath(lang, walk.id)]));
 const mapStrings = {
+  detailAction: copy.walks.detailAction,
   loading: ui["map.loading"],
   loadError: ui["map.loadError"],
   locationLoading: ui["map.locationLoading"],
@@ -87,8 +89,10 @@ const mapStrings = {
         <ol>
           {walks.map((walk) => (
             <li>
-              <span class="legend-swatch">{walk.number}</span>
-              <span>{walk.name}</span>
+              <a href={walkLinks[walk.number]}>
+                <span class="legend-swatch" aria-hidden="true">{walk.number}</span>
+                <span>{walk.name}</span>
+              </a>
             </li>
           ))}
         </ol>
@@ -98,7 +102,7 @@ const mapStrings = {
 
   <SiteFooter lang={lang} />
 
-  <script define:vars={{ routeGeoJson, mapStrings }}>
+  <script define:vars={{ routeGeoJson, mapStrings, walkLinks }}>
     const mapElement = document.getElementById("route-map");
     const statusElement = document.getElementById("map-status");
     const locationButton = document.getElementById("show-location");
@@ -158,6 +162,13 @@ const mapStrings = {
             ? mapStrings.variant
             : mapStrings.mainRoute;
           popup.append(title, document.createElement("br"), type);
+          const walkUrl = walkLinks[getRouteNumber(feature)];
+          if (walkUrl) {
+            const link = document.createElement("a");
+            link.href = walkUrl;
+            link.textContent = mapStrings.detailAction;
+            popup.append(document.createElement("br"), link);
+          }
           layer.bindPopup(popup);
 
           if (!isVariant(feature) && typeof layer.getBounds === "function") {

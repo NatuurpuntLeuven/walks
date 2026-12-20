@@ -1,22 +1,9 @@
 # Wijgmaalbroek
 
-This directory contains the language-neutral route data and the Dutch and
-English content for the Wijgmaalbroek walk.
+Bewerk de wandeltekst, profielen en praktische informatie in `walk.json`.
+Voor de verhalen onderweg gebruikt de website `pois/nl.json` en `pois/en.json`.
+Exporteer de route en punten vanuit QGIS naar `route.geojson` en
+`pois/poi.geojson`. De map `audio/` bevat de vertellingen en natuurgeluiden.
 
-## Existing route files
-
-- `route.geojson`: route geometry exported from QGIS.
-- `poi.geojson`: point geometry exported from QGIS.
-- `route_download.gpx`: downloadable route for GPS and walking apps.
-
-QGIS remains the authoritative source for geometries. Do not maintain the
-GeoJSON and GPX exports independently by hand.
-
-## Localized content
-
-- `content/nl.md` and `content/en.md`: the main walk description.
-- `pois/nl.yaml` and `pois/en.yaml`: localized POI information, keyed by a
-  stable `poi_id` from the QGIS data.
-- `audio/nl/` and `audio/en/`: language-specific narration.
-- `images/`: shared photographs; captions and alternative text are translated
-  in the content files.
+Zie de [redactiehandleiding](../../docs/content-structure.md) voor de
+bestandsnamen, voorbeeldvelden en het lokaal testen.

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "start-wijgmaalbroek",
+    "number": 0,
+    "sourceName": "Start - Natuurpunt.hoeve",
+    "label": "Starting point",
+    "title": "Welcome to Wijgmaalbroek",
+    "text": "Start at the Natuurpunt.hoeve and follow the rhythm of water, grassland and shrubs. This reserve lies in the Dijle valley, between Wijgmaal and Rotselaar. Walking is a simple way to move more. Spending time in green spaces can also help you relax. Find a pace that feels comfortable and give yourself time to pause.",
+    "childrenTitle": "Snu!t – the wildlife trail",
+    "children": "Welcome, young explorer! Today we are looking for the animals of Wijgmaalbroek. Natuurpunt looks after their homes by maintaining hedges, wooded boundaries and ponds. Volunteers help turn poplar plantations into varied woodland and mow meadows so wildflowers can grow again. Tap the numbers on the map to discover nine animal passports.",
+    "childrenActivity": "Near the farm, find three things that could give an animal food or shelter.",
+    "audio": {
+      "adults": "audio/en/adults/start-wijgmaalbroek.mp3",
+      "children": "audio/en/children/start-wijgmaalbroek.mp3",
+      "nature": "audio/nature/hoeve-ambiance.mp3"
+    }
+  },
+  {
+    "id": "steenuil",
+    "number": 1,
+    "sourceName": "Steenuil",
+    "label": "Stop",
+    "title": "A small owl with great character",
+    "text": "The little owl favours small-scale farmland with hedges, old trees and quiet corners. It has also been reported here on Waarnemingen.be. From the path, look for a low post or a hollow in an old tree. Even if you cannot see the owl, you may discover what makes this landscape suitable for it. Take your time.",
+    "childrenTitle": "A tiny owl with a big character",
+    "children": "The little owl is a small owl with striking yellow eyes. It likes to watch from a post or branch. Old trees and quiet corners matter to it. Sometimes it can even be seen during the day.",
+    "childrenActivity": "Point to a post where a little owl could keep watch. What might it see from there?",
+    "audio": {
+      "adults": "audio/en/adults/steenuil.mp3",
+      "children": "audio/en/children/steenuil.mp3",
+      "nature": "audio/nature/steenuil.mp3"
+    },
+    "image": "poi/steenuil.webp",
+    "links": [
+      {
+        "label": "Little owl at Natuurpunt",
+        "url": "https://www.natuurpunt.be/soorten/vogels/steenuil"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Little owl at Natuurpunt",
+        "url": "https://www.natuurpunt.be/soorten/vogels/steenuil"
+      }
+    ]
+  },
+  {
+    "id": "grootoorvleermuis",
+    "number": 2,
+    "sourceName": "Grootoorvleermuis",
+    "label": "Stop",
+    "title": "A green cathedral",
+    "text": "Look up along the poplar avenue at Langenbos. The tall trunks and canopy may remind you of a Gothic cathedral. For the long-eared bat, avenues, hedges and other continuous landscape features offer recognisable flight routes. Walk between the trunks and notice how light and sound change along the way.",
+    "childrenTitle": "A bat motorway",
+    "children": "The long-eared bat has enormous ears. After dark, long rows of trees and hedges help it find its way. This impressive poplar avenue is a little like a motorway for it. It can also use sound to locate insects.",
+    "childrenActivity": "Look up and follow the row of trees with your eyes. How would you fly along this avenue if you were a bat?",
+    "audio": {
+      "adults": "audio/en/adults/grootoorvleermuis.mp3",
+      "children": "audio/en/children/grootoorvleermuis.mp3",
+      "nature": "audio/nature/populierendreef.mp3"
+    }
+  },
+  {
+    "id": "wielewaal",
+    "number": 3,
+    "sourceName": "Wielewaal",
+    "label": "Stop",
+    "title": "Memories in the landscape",
+    "text": "Here between Langenbos and Wijgmaalbroek, meadows, wooded boundaries and dense thickets alternate. Does this landscape bring anything to mind? Perhaps a place from your childhood. Or do you prefer the shelter of a forest or the openness of a park? Let your eyes wander and discover what you enjoy about this place.",
+    "childrenTitle": "A hidden yellow bird",
+    "children": "The golden oriole visits in summer. Despite his bright yellow colour, the male can hide remarkably well among the leaves. You often hear this bird before seeing it. Its fluting call rings out from the treetops.",
+    "childrenActivity": "Look towards the upper branches and listen. Can you hear a bird? Try quietly describing the rhythm of its call.",
+    "audio": {
+      "adults": "audio/en/adults/wielewaal.mp3",
+      "children": "audio/en/children/wielewaal.mp3",
+      "nature": "audio/nature/wielewaal.mp3"
+    },
+    "childrenLinks": [
+      {
+        "label": "Listen to the golden oriole",
+        "url": "https://www.youtube.com/watch?v=bpTOugqJGTc"
+      }
+    ]
+  },
+  {
+    "id": "eikelmuis",
+    "number": 4,
+    "sourceName": "Eikelmuis",
+    "label": "Stop",
+    "title": "A natural soundscape",
+    "text": "Pause for a moment along the path towards the ponds. Can you hear an aeroplane, traffic, wind or rustling? The poplars can make quite a sound, especially in the wind. For half a minute, simply let the sounds come to you. Notice what sounds close, what sounds far away and which sounds you find pleasant.",
+    "childrenTitle": "A masked night-time animal",
+    "children": "The garden dormouse has dark markings around its eyes, as if it were wearing a mask. It is mostly active after dark. Dense shrubs, wooded boundaries and quiet hiding places provide shelter. During the day it can hide very well.",
+    "childrenActivity": "From the path, look for a thick shrub where a garden dormouse might hide. Leave its hiding place undisturbed.",
+    "audio": {
+      "adults": "audio/en/adults/eikelmuis.mp3",
+      "children": "audio/en/children/eikelmuis.mp3",
+      "nature": "audio/nature/bosrand-geluidslandschap.mp3"
+    },
+    "childrenLinks": [
+      {
+        "label": "Video about the garden dormouse",
+        "url": "https://youtu.be/eB6iVNgWLlM?si=Ol7CWTfmslG77wkb"
+      }
+    ]
+  },
+  {
+    "id": "bramensprinkhaan",
+    "number": 5,
+    "sourceName": "Bramensprinkhaan",
+    "label": "Stop",
+    "title": "Listening up close",
+    "text": "Around Parkbos, summer may bring the golden oriole's fluting call, while insects make sounds in the rough vegetation. The dark bush-cricket is a good example. Pause and listen alternately to the high canopy and low vegetation. How many different layers of sound can you discover?",
+    "childrenTitle": "A musician in the bushes",
+    "children": "Can you hear a short, sharp chirp from the bushes? It could be the dark bush-cricket. The male makes its sound by rubbing its short forewings together. That way it can attract attention from among the leaves while remaining hidden.",
+    "childrenActivity": "Listen to the bushes from the path. Can you guess which direction an insect sound comes from?",
+    "audio": {
+      "adults": "audio/en/adults/bramensprinkhaan.mp3",
+      "children": "audio/en/children/bramensprinkhaan.mp3",
+      "nature": "audio/nature/bramensprinkhaan.mp3",
+      "adultNature": "audio/nature/wielewaal.mp3"
+    },
+    "links": [
+      {
+        "label": "Listen to the golden oriole",
+        "url": "https://www.youtube.com/watch?v=bpTOugqJGTc"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Listen to the dark bush-cricket",
+        "url": "https://www.youtube.com/watch?v=avUZ7jO4_0Q"
+      }
+    ]
+  },
+  {
+    "id": "sleedoornpage",
+    "number": 6,
+    "sourceName": "Sleedoornpage",
+    "label": "Stop",
+    "title": "A forest bath along the way",
+    "text": "Slow down and sharpen your senses. Look at the shapes of the pollarded willows and look for hollows in old trunks from the path. Notice how small openings in the insect hotel provide shelter for wild bees. Pay attention to changes between light, shade and open space. Give yourself a few minutes to discover these details.",
+    "childrenTitle": "A butterfly in a thorn bush",
+    "children": "Natuurpunt has planted blackthorn for the brown hairstreak. This butterfly can be difficult to spot. In winter, you may find tiny white eggs on blackthorn twigs, often where a branch forks. The eggs can spend the winter there.",
+    "childrenActivity": "From the path, look at the forks in a blackthorn branch without touching the thorny bush. Can you find a tiny white spot?",
+    "audio": {
+      "adults": "audio/en/adults/sleedoornpage.mp3",
+      "children": "audio/en/children/sleedoornpage.mp3",
+      "nature": "audio/nature/insecten-en-wind.mp3"
+    },
+    "childrenLinks": [
+      {
+        "label": "See brown hairstreak eggs",
+        "url": "https://vlinderstichting.nl/week-van-de-sleedoornpage/"
+      }
+    ]
+  },
+  {
+    "id": "kamsalamander",
+    "number": 7,
+    "sourceName": "Kamsalamander",
+    "label": "Stop",
+    "title": "A forest bath by the ponds",
+    "text": "Look at the piles of branches and dead wood beside the path. For many creatures they provide shelter, even in winter. Further on are ponds maintained by volunteers for amphibians such as the great crested newt. Together with wooded boundaries, pollarded willows and flower-rich meadows, they form a varied habitat. Pause by the water and notice what moves.",
+    "childrenTitle": "A little dragon in the water",
+    "children": "During the breeding season, the great crested newt has a striking crest along its back. It needs clean water to breed and sheltered places on land. Natuurpunt volunteers create ponds here and provide hiding places beneath branches and dead wood.",
+    "childrenActivity": "Look at a pond from the path and point to a good hiding place for a newt. Leave the water and its inhabitants undisturbed.",
+    "audio": {
+      "adults": "audio/en/adults/kamsalamander.mp3",
+      "children": "audio/en/children/kamsalamander.mp3",
+      "nature": "audio/nature/poel-ambiance.mp3"
+    }
+  },
+  {
+    "id": "bever",
+    "number": 8,
+    "sourceName": "Bever",
+    "label": "Stop",
+    "title": "Rottenbos, a forest in transition",
+    "text": "Rottenbos was a poplar plantation. Natuurpunt is gradually turning it into varied native woodland, leaving fallen trees, removing non-native plants and restoring the water regime. The beaver also feels at home here. What can you see when you look closely? A forest in transition can support a surprising variety of life.",
+    "childrenTitle": "A builder with strong teeth",
+    "children": "The beaver feels at home in Rottenbos. With its strong front teeth, it can gnaw branches and tree trunks. It is adapted to life in and around water. Signs left by a beaver can help you discover that it lives nearby, even when you cannot see it.",
+    "childrenActivity": "From the path, look for possible tooth marks or a branch near the water. Stay away from banks and hiding places.",
+    "audio": {
+      "adults": "audio/en/adults/bever.mp3",
+      "children": "audio/en/children/bever.mp3",
+      "nature": "audio/nature/water-en-bever.mp3"
+    },
+    "links": [
+      {
+        "label": "Video about the beaver",
+        "url": "https://youtu.be/l5rkPOesOHs"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Video about the beaver",
+        "url": "https://youtu.be/l5rkPOesOHs"
+      }
+    ]
+  },
+  {
+    "id": "grote-bonte-specht",
+    "number": 9,
+    "sourceName": "Grote Bonte Specht",
+    "label": "Stop",
+    "title": "A final rest on the bench",
+    "text": "Our final stop. Listen to the rhythm of the great spotted woodpecker. Its short burst of drumming rings through the woodland. Take a little time for yourself on the bench or near the cemetery. How do you feel compared with the start of the walk? Then return to the farm at your own pace.",
+    "childrenTitle": "The drummer of the forest",
+    "children": "The great spotted woodpecker can drum very quickly against a tree with its bill. This lets other woodpeckers know it is there. It also uses its bill to search for food and make nesting holes. This is our last animal passport before walking back to the farm.",
+    "childrenActivity": "Tap your fingers gently on your hand and try to imitate a woodpecker’s drumroll. How many animal passports did you discover?",
+    "audio": {
+      "adults": "audio/en/adults/grote-bonte-specht.mp3",
+      "children": "audio/en/children/grote-bonte-specht.mp3",
+      "nature": "audio/nature/grote-bonte-specht.mp3"
+    },
+    "links": [
+      {
+        "label": "Listen to the woodpecker drumming",
+        "url": "https://youtu.be/2LboMkEoliA?si=C1YxK18n9IKV0QuT"
+      }
+    ],
+    "childrenLinks": [
+      {
+        "label": "Listen to the woodpecker drumming",
+        "url": "https://youtu.be/2LboMkEoliA?si=C1YxK18n9IKV0QuT"
+      }
+    ]
+  }
+]
